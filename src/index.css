@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-ocean-950 text-slate-100 font-sans antialiased overflow-x-hidden;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(0, 119, 182, 0.45) 0px, transparent 60%),
+      radial-gradient(at 50% 50%, rgba(0, 180, 216, 0.25) 0px, transparent 60%),
+      radial-gradient(at 100% 100%, rgba(0, 80, 157, 0.5) 0px, transparent 60%);
+    background-attachment: fixed;
+  }
+
+  /* Custom Scrollbar for Ocean Blue theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-ocean-950;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ocean-700 rounded-full border-2 border-ocean-950;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ocean-500;
+  }
+
+  /* Text Selection */
+  ::selection {
+    @apply bg-ocean-600/60 text-white;
+  }
+}
+
+/* Background bioluminescent highlights */
+.bio-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.25;
+}
+
+/* Custom card glows */
+.ocean-card {
+  @apply bg-ocean-900/60 border border-ocean-800/70 backdrop-blur-xl rounded-2xl transition-all duration-300;
+}
+
+.ocean-card:hover {
+  @apply border-ocean-500/65 shadow-xl shadow-ocean-950/70;
+  transform: translateY(-4px);
+}
+
+.glow-border:hover {
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+}
+
+/* Glass panel */
+.glass-nav {
+  @apply bg-ocean-950/80 border border-ocean-800/60 backdrop-blur-md;
+}
